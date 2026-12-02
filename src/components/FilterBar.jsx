@@ -1,0 +1,5 @@
+import { RotateCcw, SlidersHorizontal } from 'lucide-react'
+export default function FilterBar({ filters, setFilters, statuses, supervisors, tools, onReset, activeCount }) {
+  const select = (key, label, options) => <label className="filter-select"><span className="sr-only">Filter by {label}</span><select value={filters[key]} onChange={(e) => setFilters((old) => ({ ...old, [key]: e.target.value }))}><option value="">{label}</option>{options.map((x) => <option key={x}>{x}</option>)}</select><span className="select-chevron">⌄</span></label>
+  return <div className="filter-bar"><div className="filter-title"><SlidersHorizontal size={15} /><span>Filters</span>{activeCount > 0 && <span className="filter-count">{activeCount}</span>}</div><div className="filter-controls">{select('status', 'All statuses', statuses)}{select('supervisor', 'All supervisors', supervisors)}{select('tool', 'All tools', tools)}</div><button className="reset-button" onClick={onReset}><RotateCcw size={13} /> Reset filters</button></div>
+}

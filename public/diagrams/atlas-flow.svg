@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" fill="none">
+  <rect width="760" height="240" rx="8" fill="#0D1117"/>
+  <g stroke="#25312F" stroke-width="1"><path d="M36 40H724M36 200H724"/><path d="M132 40V200M285 40V200M475 40V200M628 40V200" stroke-dasharray="3 7"/></g>
+  <g font-family="monospace" font-size="10" letter-spacing="1.4" fill="#73817D"><text x="48" y="30">SOURCE MATERIAL</text><text x="205" y="30">RETRIEVAL</text><text x="380" y="30">GENERATION</text><text x="596" y="30">RESPONSE</text></g>
+  <g><rect x="48" y="83" width="112" height="70" rx="6" fill="#141B1B" stroke="#344943"/><rect x="204" y="83" width="116" height="70" rx="6" fill="#141B1B" stroke="#344943"/><rect x="385" y="83" width="126" height="70" rx="6" fill="#17211D" stroke="#4C8065"/><rect x="594" y="83" width="118" height="70" rx="6" fill="#141B1B" stroke="#344943"/></g>
+  <g font-family="sans-serif" font-size="12" font-weight="500" fill="#D7E0DB"><text x="72" y="112">Research papers</text><text x="78" y="132" fill="#84928D" font-size="10">curated library</text><text x="226" y="112">Vector search</text><text x="227" y="132" fill="#84928D" font-size="10">rank passages</text><text x="407" y="112">LLM synthesis</text><text x="404" y="132" fill="#A0D8B9" font-size="10">grounded answer</text><text x="616" y="112">Cited response</text><text x="620" y="132" fill="#84928D" font-size="10">sources attached</text></g>
+  <g stroke="#7BD8A8" stroke-width="1.5"><path d="M161 118H194"/><path d="m190 114 5 4-5 4M321 118H375"/><path d="m371 114 5 4-5 4M512 118H584"/><path d="m580 114 5 4-5 4"/></g>
+  <circle cx="176" cy="118" r="2" fill="#8AE7B5"/><circle cx="348" cy="118" r="2" fill="#8AE7B5"/><circle cx="548" cy="118" r="2" fill="#8AE7B5"/>
+</svg>

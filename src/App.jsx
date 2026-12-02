@@ -1,122 +1,30 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useEffect, useMemo, useState } from 'react'
+import { ArrowDownWideNarrow, ArrowRight, Database, Github, LayoutGrid, ListFilter, RotateCcw, Search, Sparkles } from 'lucide-react'
+import Navbar from './components/Navbar'
+import StatsRow from './components/StatsRow'
+import FilterBar from './components/FilterBar'
+import MockupCard from './components/MockupCard'
+import MockupModal from './components/MockupModal'
+import AddMockupModal from './components/AddMockupModal'
+import { initialMockups, statuses, uniqueValues } from './data/mockupsData'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+const STORAGE_KEY = 'ai-mockups-hub-data-v1'
+function readMockups() { try { const stored = localStorage.getItem(STORAGE_KEY); if (stored) { const parsed = JSON.parse(stored); if (Array.isArray(parsed)) return parsed } } catch { /* use the checked-in starter data */ } return initialMockups }
+export default function App() {
+  const [mockups, setMockups] = useState(readMockups)
+  const [query, setQuery] = useState('')
+  const [filters, setFilters] = useState({ status: '', supervisor: '', tool: '' })
+  const [selected, setSelected] = useState(null)
+  const [adding, setAdding] = useState(false)
+  const [notice, setNotice] = useState('')
+  useEffect(() => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(mockups)) } catch { /* local storage can be disabled */ } }, [mockups])
+  useEffect(() => { const key = (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); document.querySelector('.search-box input')?.focus() } }; window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key) }, [])
+  const filtered = useMemo(() => { const q = query.trim().toLowerCase(); return mockups.filter((item) => { const searchable = [item.title, item.summary, item.description, item.supervisor, ...(item.contributors || []), ...(item.tools || [])].join(' ').toLowerCase(); return (!q || searchable.includes(q)) && (!filters.status || item.status === filters.status) && (!filters.supervisor || item.supervisor === filters.supervisor) && (!filters.tool || item.tools?.includes(filters.tool)) }) }, [mockups, query, filters])
+  const activeCount = Object.values(filters).filter(Boolean).length
+  const reset = () => { setFilters({ status: '', supervisor: '', tool: '' }); setQuery('') }
+  const addMockup = (item) => { setMockups((old) => [item, ...old]); setNotice('Mockup added to your workspace'); setTimeout(() => setNotice(''), 3000) }
+  const restore = () => { setMockups(initialMockups); setFilters({ status: '', supervisor: '', tool: '' }); setQuery(''); setNotice('Starter catalog restored'); setTimeout(() => setNotice(''), 3000) }
+  const tools = uniqueValues(mockups, 'tools')
+  return <div className="app-shell" id="top"><div className="ambient ambient-one"/><div className="ambient ambient-two"/><Navbar query={query} onQueryChange={setQuery} onAdd={() => setAdding(true)}/><main className="main-content"><section className="welcome-section"><div className="welcome-copy"><div className="eyebrow"><span className="eyebrow-line"/>AI RESEARCH & DEVELOPMENT <span className="eyebrow-divider">/</span> PROJECT DIRECTORY</div><h1>Ideas in motion<span className="title-period">.</span></h1><p className="welcome-description">A shared space for the experiments, prototypes, and ideas shaping what comes next.</p><div className="welcome-meta"><span><span className="online-dot"/> TEAM WORKSPACE</span><span className="meta-divider"/><span><Database size={13}/> {mockups.length} PROJECTS DOCUMENTED</span></div></div><div className="welcome-mark"><div className="mark-ring ring-one"/><div className="mark-ring ring-two"/><div className="mark-core"><Sparkles size={25}/></div><span className="mark-label mark-label-top">AI / LAB</span><span className="mark-label mark-label-bottom">EXPLORE · BUILD · SHARE</span><span className="mark-point point-one"/><span className="mark-point point-two"/></div></section><StatsRow items={mockups} total={mockups.length}/><section className="collection-section"><div className="section-heading"><div><div className="eyebrow section-eyebrow"><span className="eyebrow-line"/> THE COLLECTION</div><h2>Explore mockups <span className="result-count">{filtered.length.toString().padStart(2, '0')}</span></h2></div><div className="collection-tools"><span className="sort-label"><ArrowDownWideNarrow size={14}/> RECENTLY UPDATED</span><span className="view-toggle" aria-label="Grid view selected"><LayoutGrid size={15}/></span></div></div><FilterBar filters={filters} setFilters={setFilters} statuses={statuses} supervisors={uniqueValues(mockups, 'supervisor')} tools={tools} onReset={reset} activeCount={activeCount}/>{filtered.length ? <div className="mockup-grid">{filtered.map((item) => <MockupCard key={item.id} item={item} onOpen={setSelected}/>)}</div> : <div className="empty-state"><div className="empty-icon"><Search size={20}/></div><h3>No mockups found</h3><p>Try adjusting your search or clearing the active filters.</p><button className="button button-quiet" onClick={reset}><RotateCcw size={14}/> Clear all filters</button></div>}<div className="collection-footer"><span>SHOWING <b>{filtered.length}</b> OF <b>{mockups.length}</b> MOCKUPS</span><span className="footer-center"><span className="online-dot"/> ALL SYSTEMS OPERATIONAL</span><button onClick={restore}><RotateCcw size={12}/> Restore starter data</button></div></section><section className="contribute-banner"><div className="contribute-icon"><Github size={19}/></div><div><h3>Built by the team, for the team.</h3><p>Want to contribute? Add your mockup and share it with the lab.</p></div><button className="contribute-button" onClick={() => setAdding(true)}>Contribute a mockup <ArrowRight size={15}/></button><span className="banner-orbit banner-orbit-a"/><span className="banner-orbit banner-orbit-b"/></section><footer className="page-footer"><span>LAB<span className="brand-slash">/</span>HUB <span className="footer-copyright">© 2026 RESEARCH WORKSPACE</span></span><span>MADE FOR CURIOSITY <Sparkles size={12}/></span></footer></main>{selected && <MockupModal item={selected} onClose={() => setSelected(null)}/ >}{adding && <AddMockupModal onClose={() => setAdding(false)} onAdd={addMockup}/ >}{notice && <div className="toast"><span className="online-dot"/>{notice}</div>}</div>
 }
-
-export default App
