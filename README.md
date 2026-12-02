@@ -23,9 +23,9 @@ A lightweight team directory for AI mockups, prototypes, and experiments. Built 
 
 ## Add a mockup
 
-Use **Add mockup** to fill in project details. Required fields are title, summary, supervisor, and tools. The generated JSON snippet can be copied into the exported `initialMockups` array in `src/data/mockupsData.js`, then committed and pushed so the whole team receives the entry. Browser-created entries are saved only in that browser's local storage; choose **Restore starter data** to clear local additions and return to the checked-in catalog.
+Use **Add mockup** to fill in project details. Required fields are title, summary, supervisor, and tools. Open a project to edit it or delete it (deletion asks for confirmation). The generated JSON snippet can be copied into the exported `initialMockups` array in `src/data/mockupsData.js`, then committed and pushed so the whole team receives the entry. Browser-created changes are saved only in that browser's local storage; choose **Restore starter data** to clear local additions and return to the checked-in catalog.
 
-Keep entries descriptive but concise. Add links to hosted demos, repositories, documentation, and model cards. Do not commit model weights or large data files. Small architecture diagrams belong in `public/diagrams/` and should be referenced by a root-relative path such as `/diagrams/atlas-flow.svg`. Missing image files use the built-in flow preview automatically.
+Keep entries descriptive but concise. Add links to hosted demos, repositories, documentation, and model cards. Do not commit model weights or large data files. Small architecture diagrams belong in `public/diagrams/` and should be referenced by a root-relative path such as `/diagrams/atlas-flow.svg`. Mockup images can be uploaded for a browser-local preview (up to 800 KB), or committed to `public/screenshots/` and referenced by path so every teammate can see them. Missing diagram files use the built-in flow preview automatically.
 
 ## Catalog schema
 
