@@ -10,7 +10,8 @@ import { initialMockups, statuses, uniqueValues } from './data/mockupsData'
 import './App.css'
 
 const STORAGE_KEY = 'ai-mockups-hub-data-v1'
-function readMockups() { try { const stored = localStorage.getItem(STORAGE_KEY); if (stored) { const parsed = JSON.parse(stored); if (Array.isArray(parsed)) return parsed } } catch { /* use the checked-in starter data */ } return initialMockups }
+const CATALOG_SIGNATURE = JSON.stringify(initialMockups)
+function readMockups() { try { const stored = localStorage.getItem(STORAGE_KEY); if (stored) { const parsed = JSON.parse(stored); if (parsed.catalog === CATALOG_SIGNATURE && Array.isArray(parsed.items)) return parsed.items } } catch { /* use the checked-in starter data */ } return initialMockups }
 export default function App() {
   const [mockups, setMockups] = useState(readMockups)
   const [query, setQuery] = useState('')
@@ -19,7 +20,7 @@ export default function App() {
   const [adding, setAdding] = useState(false)
   const [editing, setEditing] = useState(null)
   const [notice, setNotice] = useState('')
-  useEffect(() => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(mockups)) } catch { /* local storage can be disabled */ } }, [mockups])
+  useEffect(() => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ catalog: CATALOG_SIGNATURE, items: mockups })) } catch { /* local storage can be disabled */ } }, [mockups])
   useEffect(() => { const key = (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); document.querySelector('.search-box input')?.focus() } }; window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key) }, [])
   const filtered = useMemo(() => { const q = query.trim().toLowerCase(); return mockups.filter((item) => { const searchable = [item.title, item.summary, item.description, item.supervisor, ...(item.contributors || []), ...(item.tools || [])].join(' ').toLowerCase(); return (!q || searchable.includes(q)) && (!filters.status || item.status === filters.status) && (!filters.supervisor || item.supervisor === filters.supervisor) && (!filters.tool || item.tools?.includes(filters.tool)) }) }, [mockups, query, filters])
   const activeCount = Object.values(filters).filter(Boolean).length
