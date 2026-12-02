@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowDownWideNarrow, ArrowRight, Database, GitBranch, LayoutGrid, RotateCcw, Search, Sparkles } from 'lucide-react'
+import Navbar from './components/Navbar'
 import StatsRow from './components/StatsRow'
 import FilterBar from './components/FilterBar'
 import MockupCard from './components/MockupCard'
