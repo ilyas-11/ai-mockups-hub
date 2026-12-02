@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, BookOpen, Code2, ExternalLink, FileText, X } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Code2, ExternalLink, FileText, GitBranch, X } from 'lucide-react'
 import { statusClass } from '../data/mockupsData'
 
 export default function MockupModal({ item, onClose }) {
