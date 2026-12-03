@@ -52,6 +52,34 @@ export async function deleteProject(id) {
   if (error) throw error
 }
 
+export async function getClubSettings() {
+  const client = requireClient()
+  const { data, error } = await client.from('club_settings').select('club_name, logo_url').eq('id', 1).maybeSingle()
+  if (error) throw error
+  return data || { club_name: '', logo_url: '' }
+}
+
+export async function saveClubSettings(settings) {
+  const client = requireClient()
+  const { data, error } = await client.from('club_settings').upsert({ id: 1, club_name: settings.club_name.trim(), logo_url: settings.logo_url.trim() }).select('club_name, logo_url').single()
+  if (error) throw error
+  return data
+}
+
+export async function listProfiles() {
+  const client = requireClient()
+  const { data, error } = await client.from('profiles').select('id, email, role').order('email')
+  if (error) throw error
+  return data || []
+}
+
+export async function setProfileRole(userId, role) {
+  const client = requireClient()
+  const { data, error } = await client.from('profiles').update({ role }).eq('id', userId).select('id, email, role').single()
+  if (error) throw error
+  return data
+}
+
 export async function uploadProjectImage(file, projectId) {
   const client = requireClient()
   const safeName = file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'project-image'
